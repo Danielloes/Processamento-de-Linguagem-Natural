@@ -1,56 +1,61 @@
-# Processamento-de-Linguagem-Natural
+# Busca inteligente em licitações públicas
 
-**Equipe:** Vitor Hugo Koehler, Daniel Melere Loes  
-**Disciplina:** Processamento de Linguagem Natural (2026/2) — **Prof. Maiko Spiess** (FURB)
+![Mostra Virtual de PLN da FURB. Busca inteligente em licitações públicas de Blumenau. Nas consultas novas, a Precision@5 foi 23,3% com BERTimbau e 28,3% com reranqueamento.](docs/banner-pln.png)
 
-Este projeto consiste em um pipeline automatizado de *Web Scraping* e Processamento de Linguagem Natural (PLN) desenvolvido em Python. O objetivo é extrair documentos de licitações públicas do portal do Diário Oficial dos Municípios de Santa Catarina (DOM/SC), higienizar os textos, estruturar os dados em formatos padronizados (`.xml` e `.csv`) e aplicar representações vetoriais e modelos de PLN.
+**Equipe:** Vitor Hugo Koehler e Daniel Melere Loes  
+**Disciplina:** Processamento de Linguagem Natural (2026/2) · Prof. Maiko Spiess · FURB
 
-O projeto resolve o problema de dados governamentais amontoados e não estruturados, transformando-os em uma base limpa e legível para análise de dados, recuperação de informação e treinamento de modelos de linguagem.
+O projeto usa textos de licitações de Blumenau para comparar métodos de recuperação de informação. Na Unidade 4, avaliamos TF-IDF, BERTimbau, busca híbrida com Reciprocal Rank Fusion (RRF) e reranqueamento com mMARCO MiniLM sobre 66 atos e 24 consultas.
 
-## Arquivos do Repositório
+## Abrir o pôster
 
-| Arquivo | Etapa | Descrição |
-| :--- | :--- | :--- |
-| `extracao_licitacoes.ipynb` / `extracao_licitacoes_etapa2_aprimorado.ipynb` | **Etapas 1 e 2** | Coleta via *Web Scraping* no DOM/SC, limpeza, tokenização, normalização, remoção de *stopwords*, lematização (`spaCy`) e *stemming* (`NLTK`). |
-| `licitacoes_blumenau.csv` | **Base de Dados** | Base consolidada com **66 publicações** da Prefeitura Municipal de Blumenau e **17 colunas** pré-processadas. |
-| `trabalho_unidade_3_pln_licitacoes.ipynb` | **Unidade 3 (Notebook)** | Implementação completa da **Unidade 3 (Template 3)** para execução no Google Colab ou Jupyter. |
-| `trabalho_unidade_3_pln_licitacoes.py` | **Unidade 3 (Script)** | Código Python da **Unidade 3** para execução via VS Code ou Terminal. |
-| `Relatorio_Templates_2_e_3_PLN.docx` | **Relatório** | Relatório acadêmico com todas as respostas, tabelas de métricas e figuras incorporadas. |
-| `figuras/` | **Gráficos** | Figuras geradas na Unidade 3 (`clusters_pca.png`, `silhouette_k.png`, `matriz_confusao.png` e `grafo_relacoes.png`). |
+Baixe ou clone o repositório e abra [`docs/index.html`](docs/index.html) em um navegador. O pôster já inclui as métricas, o quadro de técnicas e o seletor com as 24 consultas avaliadas. A apresentação do HTML funciona sem instalar Python ou baixar os modelos.
 
-## O que foi desenvolvido na Unidade 3 (`trabalho_unidade_3_pln_licitacoes.ipynb`)
+## Executar a avaliação no Windows
 
-1. **Quatro Representações Textuais:**
-   - **Bag of Words (BoW):** `CountVectorizer(ngram_range=(1, 2))`
-   - **TF-IDF:** `TfidfVectorizer(ngram_range=(1, 2))`
-   - **Word2Vec:** `Skip-gram (vector_size=100)` com *mean pooling* dos tokens
-   - **BERTimbau:** `neuralmind/bert-base-portuguese-cased` com *mean pooling* ponderado pela máscara de atenção
-2. **Clusterização + PCA (`K-Means`):** Avaliação para $k \in \{2, 3, 4, 5, 6\}$ com métricas intracluster e intercluster (*Inércia WCSS*, *Coeficiente de Silhueta*, *Davies-Bouldin* e *Calinski-Harabasz*).
-3. **Sistema de Busca e Recomendação (`Top-3` e `Top-5`):** Recuperação por Similaridade do Cosseno comparando consultas lexicais, semânticas e administrativas nos 4 espaços vetoriais.
-4. **Classificação Supervisionada e Modelo `Jev` (`typesafe-sdk`):** Classificação binária (`eh_abertura`) e multiclasse (`modalidade`), teste em frases inéditas e especificação Zero-Shot com `Noul`, `Choice` e `Score`.
-5. **Análise de Sentimentos, NER e Extração de Relações com Grafo:** Avaliação de polaridade normativa, reconhecimento de entidades (`PER`, `ORG`, `LOC`) com `spaCy` e extração de triplas `(Sujeito, Relação, Objeto)` via *Dependency Parsing* (`nsubj`, `obj`, `obl`) plotadas com `networkx`.
+Use Python 3.14. No PowerShell, execute os comandos na raiz da branch `unidade-4-mostra-virtual`.
 
-## Como Executar a Unidade 3
-
-### Opção 1 — Pelo Google Colab (Mais simples, igual à Etapa 1)
-
-1. Abra o [Google Colab](https://colab.research.google.com/).
-2. Vá em **Arquivo > Fazer upload de notebook** e selecione o arquivo `trabalho_unidade_3_pln_licitacoes.ipynb`.
-3. Clique em **Ambiente de execução > Executar tudo** (ou pressione `Ctrl + F9`).
-4. Caso você ainda não tenha colocado o arquivo `licitacoes_blumenau.csv` na aba lateral **Arquivos** do Colab, a primeira célula mostrará automaticamente um botão **Escolher arquivos** para você selecionar o `licitacoes_blumenau.csv` do seu computador.
-
-### Opção 2 — Localmente no PC (VS Code ou Terminal)
-
-```bash
-pip install -r requirements.txt
-python -m spacy download pt_core_news_sm
-python trabalho_unidade_3_pln_licitacoes.py
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r .\unidade-4\requirements.txt
+.\.venv\Scripts\python.exe .\unidade-4\avaliar_busca.py
+.\.venv\Scripts\python.exe .\unidade-4\gerar_poster.py --saida .\docs\index.html
 ```
 
-## Tecnologias Utilizadas
+A primeira execução baixa cerca de 910 MB de pesos para BERTimbau Base e mMARCO MiniLM. A inferência é local em CPU. O avaliador grava `unidade-4/resultados.json`, e o último comando monta o pôster a partir desse arquivo. Para usar modelos baixados, passe as pastas das revisões indicadas no JSON a `--modelo-local` e `--reranqueador-local`.
 
-- **Linguagem:** Python 3
-- **Coleta e Estruturação:** `requests`, `BeautifulSoup4`, `pandas`, `xml.etree.ElementTree`
-- **Pré-processamento, NER e Parsing:** `nltk`, `spacy` (`pt_core_news_sm`), `re`, `networkx`
-- **Representações Vetoriais e Aprendizado de Máquina:** `scikit-learn`, `gensim` (`Word2Vec`), `transformers` & `torch` (`BERTimbau`), `typesafe-sdk` (`Jev`)
-- **Visualização:** `matplotlib`
+## Método e resultados
+
+1. TF-IDF e BERTimbau geram rankings por similaridade do cosseno. A busca híbrida combina suas posições por RRF.
+2. Para o reranqueamento, os dez primeiros resultados de TF-IDF e os dez primeiros de BERTimbau são reunidos e deduplicados. O mMARCO lê a consulta junto à descrição de cada candidato e os ordena por relevância.
+3. Comparamos os cinco primeiros de cada método com os atos marcados como relevantes. Os grupos de consultas originais e novas têm 12 consultas cada.
+
+| Método | Precision@5 · originais | Precision@5 · novas |
+| --- | ---: | ---: |
+| TF-IDF | 31,7% | 21,7% |
+| BERTimbau | 36,7% | 23,3% |
+| Híbrida (RRF) | 36,7% | 26,7% |
+| **Reranqueado (mMARCO)** | **46,7%** | **28,3%** |
+
+Nas consultas novas, o reranqueamento recuperou 17 acertos em 60 posições. BERTimbau recuperou 14, e RRF, 16. Os resultados são exploratórios. Os rótulos foram definidos com auxílio de IA e aguardam revisão independente.
+
+## Arquivos
+
+| Arquivo ou pasta | Conteúdo |
+| --- | --- |
+| [`docs/index.html`](docs/index.html) | Pôster digital autônomo da Mostra Virtual. |
+| [`unidade-4/avaliar_busca.py`](unidade-4/avaliar_busca.py) | Execução dos quatro métodos e cálculo das métricas. |
+| [`unidade-4/consultas.json`](unidade-4/consultas.json) e [`consultas_novas.json`](unidade-4/consultas_novas.json) | Consultas, critérios e IDs relevantes de cada grupo. |
+| [`unidade-4/dados_avaliacao.csv`](unidade-4/dados_avaliacao.csv) | Campos do CSV consolidado usados na avaliação. |
+| [`unidade-4/resultados.json`](unidade-4/resultados.json) | Rankings, candidatos, métricas por grupo e versões dos modelos. |
+| [`unidade-4/README.md`](unidade-4/README.md) | Detalhes da reprodução e roteiro para apresentar os resultados. |
+| [`extracao_licitacoes.ipynb`](extracao_licitacoes.ipynb) e [`licitacoes_blumenau.csv`](licitacoes_blumenau.csv) | Coleta do DOM/SC e base consolidada das etapas anteriores. |
+| [`trabalho_unidade_3_pln_licitacoes.ipynb`](trabalho_unidade_3_pln_licitacoes.ipynb) | Comparações anteriores de BoW, TF-IDF, Word2Vec e BERTimbau, com clusterização, busca, classificação e análise de entidades. |
+
+Para reproduzir a Unidade 3, abra o notebook no Colab ou Jupyter com o CSV original na mesma pasta. No Colab, o notebook também permite selecionar o CSV quando for executado.
+
+## Referências e uso auxiliar de IA
+
+- A coleta parte do Diário Oficial dos Municípios de Santa Catarina. A Unidade 4 avalia o CSV consolidado do projeto. [DOM/SC](https://diariomunicipal.sc.gov.br/)
+- Os dois modelos utilizados no processamento são o BERTimbau Base e o mMARCO MiniLM. [BERTimbau Base](https://huggingface.co/neuralmind/bert-base-portuguese-cased) · [mMARCO MiniLM](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1)
+- O OpenAI Codex (GPT‑6) auxiliou a programação, a documentação, o pôster e a elaboração das consultas e dos rótulos de relevância.
