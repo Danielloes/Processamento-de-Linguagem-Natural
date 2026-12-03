@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pôster da Mostra Virtual de PLN da FURB sobre recuperação e reranqueamento de licitações de Blumenau.">
+  <title>Busca inteligente em licitações públicas | Mostra Virtual de PLN</title>
+  <style>
+    :root{color-scheme:light;--ink:#12223a;--navy:#101f36;--navy-deep:#0b172a;--muted:#485970;--line:#d9e2e9;--paper:#f5f8fa;--white:#fff;--teal:#08786c;--light-teal:#d9f3ed;--gold:#f9c86d;--blue:#526996}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,select{font:inherit}
+    a{color:#056358;text-underline-offset:.2em}
+    a:hover{color:#08483f}
+    :focus-visible{outline:3px solid #0a776a;outline-offset:4px}
+    h1,h2,h3,p{margin:0 0 .8rem}
+    h1,h2,h3{line-height:1.12}
+    h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.045em}
+    h3{font-size:1.16rem;letter-spacing:-.015em}
+    p:last-child{margin-bottom:0}
+    code{overflow-wrap:anywhere}
+    img{max-width:100%;height:auto}
+    section{scroll-margin-top:1rem}
+    .wrap{width:min(1120px,calc(100% - 3rem));margin-inline:auto}
+    .skip{position:absolute;z-index:3;left:1rem;top:-5rem;padding:.7rem 1rem;background:#fff;border-radius:.5rem}
+    .skip:focus{top:.7rem}
+    .topbar{background:var(--navy-deep);color:white;border-bottom:1px solid #36455c}
+    .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:69px}
+    .brand{font-size:.95rem;font-weight:750;display:flex;align-items:center;gap:.65rem}
+    .brand-mark{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid #6dcdbd;border-radius:.5rem;color:#8ce7d7;font-size:.8rem;letter-spacing:.05em}
+    nav{display:flex;gap:clamp(.85rem,3vw,1.65rem);flex-wrap:wrap}
+    nav a{color:#dce8f4;font-size:.9rem;text-decoration:none}
+    nav a:hover{color:#a5f4e6;text-decoration:underline}
+    .topbar :focus-visible,.hero :focus-visible{outline-color:#9de8da}
+    .hero{background-color:var(--navy);background-image:radial-gradient(ellipse at 94% 20%,#204661 0,transparent 53%),linear-gradient(132deg,#101f36 30%,#142c40);color:#fff;padding:clamp(2.8rem,7vw,6.2rem) 0}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(2rem,7vw,5.2rem)}
+    .kicker{color:#8ce7d7;font-size:.86rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.1rem}
+    .hero h1{font-size:clamp(2.85rem,6.6vw,5.65rem);letter-spacing:-.074em;line-height:1.01;margin-bottom:1.4rem;max-width:11ch;text-wrap:balance}
+    .hero .lead{max-width:51ch;color:#d9e5f2;font-size:clamp(1.04rem,2vw,1.23rem);margin-bottom:1.55rem}
+    .byline{font-weight:720;color:#f4f9fd;margin-bottom:.2rem}
+    .course{color:#becdde;font-size:.91rem}
+    .hero-figure{margin:0;background:#172b43;border:1px solid #557088;border-radius:1.2rem;overflow:hidden;box-shadow:0 18px 42px #050e1962}
+    .hero-figure figcaption{border-bottom:1px solid #557088;padding:1rem 1.25rem;color:#dfeaf4;font-weight:660}
+    .pipeline{padding:1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+    .pipe-step{min-width:0;border:1px solid #547089;border-radius:.68rem;padding:.62rem .73rem;background:#203850;color:#e4edf6}
+    .pipe-step strong{display:block;color:white;font-size:.97rem}
+    .pipe-step span{display:block;color:#c7d8e8;font-size:.88rem}
+    .pipe-wide{grid-column:1/-1}
+    .pipe-fusion{background:#103e43;border-color:#62a79f}
+    .pipe-fusion strong{color:#9ef0e0}
+    .quick{margin-top:0;background:#fff;border-bottom:1px solid var(--line)}
+    .quick dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
+    .quick dl div{padding:1.15rem .9rem 1.15rem 1.55rem;display:flex;align-items:center;gap:.85rem;border-left:1px solid var(--line)}
+    .quick dl div:first-child{padding-left:0;border-left:0}
+    .quick dt{order:1;color:var(--muted);font-size:.92rem}
+    .quick dd{margin:0;font-size:1.8rem;font-weight:800;letter-spacing:-.045em;color:#096458}
+    .section{padding:clamp(2.7rem,6.7vw,5.3rem) 0}
+    .section + .section{border-top:1px solid var(--line)}
+    .section-head{max-width:71ch;margin-bottom:1.7rem}
+    .section-head p,.muted{color:var(--muted)}
+    .overline{color:#096458;font-size:.83rem;font-weight:800;text-transform:uppercase;letter-spacing:.102em;margin-bottom:.75rem}
+    .intro-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:1rem}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.55rem)}
+    .panel h3{margin-bottom:.55rem}
+    .panel p{color:var(--muted)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .steps .panel{border-top:3px solid var(--teal)}
+    .data-note{margin-top:1rem;padding:1rem 1.1rem;background:var(--light-teal);border-radius:.7rem;color:#163f39}
+    .results-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+    .chart{margin:0}
+    .chart figcaption{font-weight:750;margin-bottom:1rem}
+    .chart-line{display:grid;grid-template-columns:minmax(6.6rem,11rem) 1fr 3.1rem;gap:.65rem;align-items:center;margin:.8rem 0;font-size:.92rem}
+    .track{height:.8rem;border-radius:99px;background:#e8edf2;overflow:hidden}
+    .fill{display:block;height:100%;background:var(--blue);border-radius:99px}
+    .fill.bert{background:#167e80}
+    .fill.rrf{background:#ad6311}
+    .fill.rerank{background:#6d4eb0}
+    .score{text-align:right;font-variant-numeric:tabular-nums;font-weight:670}
+    .chart p{font-size:.9rem;margin-top:1.1rem}
+    .results-copy{margin-top:1.1rem}
+    .table-wrap{overflow:auto}
+    .table-wrap:focus-visible{outline-offset:-3px}
+    table{border-collapse:collapse;width:100%;text-align:left}
+    td,th{padding:.72rem .65rem;border-bottom:1px solid var(--line);vertical-align:top}
+    thead th{background:#ecf2f5;color:#30465b;font-size:.88rem}
+    tbody th{font-weight:680}
+    tbody tr:last-child>*{border-bottom:0}
+    caption{text-align:left;font-weight:750;padding-bottom:.75rem}
+    .compact th,.compact td{font-size:.9rem;white-space:nowrap}
+    .explore{margin-top:1.15rem}
+    .explore h3{margin-bottom:.6rem}
+    .picker{display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin:1rem 0;align-items:center}
+    .picker label{font-weight:700}
+    .select-wrap{position:relative;flex:1;min-width:min(100%,18rem)}
+    .select-wrap::after{content:"";width:.5rem;height:.5rem;border:solid #244c50;border-width:0 2px 2px 0;transform:rotate(45deg);position:absolute;right:1rem;top:1.15rem;pointer-events:none}
+    select{appearance:none;width:100%;border:1px solid #7288a0;border-radius:.55rem;background:#fff;color:var(--ink);padding:.65rem 2.2rem .65rem .75rem}
+    [hidden]{display:none!important}
+    .rankings{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+    .rank{min-width:0;background:#f5f8fa;border:1px solid var(--line);border-radius:.7rem;padding:.8rem}
+    .rank h4{margin:0 0 .6rem;font-size:1rem}
+    .rank ol{margin:0;padding-left:1.45rem}
+    .rank li{padding:.45rem 0 .45rem .12rem;border-bottom:1px solid var(--line);font-size:.89rem}
+    .rank li:last-child{border-bottom:0}
+    .judge{display:block;font-size:.79rem;color:#516379;margin:.22rem 0 0}
+    .judge.good{color:#08645b;font-weight:750}
+    details{margin-top:1rem}
+    summary{cursor:pointer;color:#096458;font-weight:700}
+    details[open] summary{margin-bottom:.8rem}
+    .history{display:grid;grid-template-columns:.85fr 1.15fr;gap:1rem;align-items:center;margin-top:1rem}
+    .history figure{margin:0}
+    .history img{display:block;margin:auto;width:min(100%,620px)}
+    .history figcaption{font-size:.88rem;color:var(--muted)}
+    .interpret{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .end{background:#0f253a;color:#fff;padding:clamp(2.4rem,5.5vw,4.3rem) 0}
+    .end p{max-width:78ch;color:#dce6ef}
+    .end a{color:#9eecde}
+    .refs{padding:2.5rem 0}
+    .refs li{margin:.32rem 0}
+    .refs ul{padding-left:1.25rem}
+    @media(max-width:860px){.hero-grid{gap:1.8rem}.hero h1{font-size:clamp(2.75rem,7.4vw,4rem)}.results-grid,.history{grid-template-columns:1fr}.rankings{grid-template-columns:repeat(2,1fr);gap:.65rem}.rank{padding:.65rem}}
+    @media(max-width:660px){.wrap{width:calc(100% - 2rem)}.topbar .wrap{align-items:flex-start;flex-direction:column;gap:.55rem;padding:.75rem 0}.hero-grid,.intro-grid,.steps,.interpret,.rankings{grid-template-columns:1fr}.hero h1{max-width:13ch}.quick dl div{display:block;padding:.8rem .4rem .85rem .65rem}.quick dt{font-size:.79rem}.quick dd{font-size:1.4rem}.pipeline{padding:.85rem}.hero-figure figcaption{padding:.85rem}.rank ol{padding-left:1.6rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white}.topbar nav,.skip,.picker{display:none!important}.hero,.end{background:#fff;color:#12223a}.hero p,.end p,.course,.byline,.kicker{color:#12223a}.hero,.section,.end{padding:1.3rem 0}.hero-figure{box-shadow:none}.wrap{width:100%}.panel,.hero-figure{break-inside:avoid}.history{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">PLN</span> Mostra Virtual de PLN</div>
+      <nav aria-label="Seções do pôster">
+        <a href="#metodo">Método</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#tecnicas">Técnicas</a>
+        <a href="#conclusao">Conclusão</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">FURB · Ciência da Computação · Unidade 4</p>
+          <h1 id="titulo">Busca inteligente em licitações públicas</h1>
+          <p class="lead">Uma comparação entre busca por termos, busca contextual e reranqueamento de licitações de Blumenau.</p>
+          <p class="byline">Vitor Hugo Koehler e Daniel Melere Loes</p>
+          <p class="course">Processamento de Linguagem Natural · 2026/2 · Prof. Maiko Spiess</p>
+        </div>
+        <figure class="hero-figure">
+          <figcaption>Como a consulta vira um ranking</figcaption>
+          <div class="pipeline">
+            <div class="pipe-step pipe-wide"><strong>Consulta em português</strong><span>“Merenda para crianças na rede pública de ensino”</span></div>
+            <div class="pipe-step"><strong>TF-IDF</strong><span>Ocorrência e peso dos termos</span></div>
+            <div class="pipe-step"><strong>BERTimbau</strong><span>Representação contextual</span></div>
+            <div class="pipe-step pipe-wide pipe-fusion"><strong>União de candidatos</strong><span>Até 10 atos de cada busca, com remoção de duplicatas</span></div>
+            <div class="pipe-step pipe-wide"><strong>Reranqueamento mMARCO</strong><span>Consulta e descrição avaliadas juntas para ordenar o Top 5</span></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="quick">
+      <dl class="wrap">
+        <div><dt>publicações</dt><dd>{{CORPUS_SIZE}}</dd></div>
+        <div><dt>consultas</dt><dd>{{QUERY_SIZE}}</dd></div>
+        <div><dt>métodos de busca</dt><dd>{{METHOD_SIZE}}</dd></div>
+      </dl>
+    </div>
+
+    <section class="section" aria-labelledby="objetivos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="overline">Introdução e objetivos</p>
+          <h2 id="objetivos">Localizar atos pelo que dizem</h2>
+          <p>Títulos de licitações costumam destacar a modalidade e o número do ato. O objeto que interessa ao leitor aparece na descrição. Por exemplo, uma pessoa pode buscar “merenda” enquanto o documento usa “alimentação escolar”.</p>
+        </div>
+        <div class="intro-grid">
+          <article class="panel"><h3>Objetivo do projeto</h3><p>Transformar textos de licitações em uma base estruturada para facilitar observação, comparação e recuperação de publicações. As etapas anteriores desenvolveram a coleta, o pré-processamento e as representações textuais.</p></article>
+          <article class="panel"><h3>Pergunta da Unidade 4</h3><p>A fusão de rankings ou uma segunda leitura conjunta da consulta e do documento melhora a recuperação dos atos mais relevantes nas cinco primeiras posições?</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metodo" aria-labelledby="metodo-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="overline">Dados e metodologia</p>
+          <h2 id="metodo-titulo">Uma base, quatro métodos de busca</h2>
+          <p>Foram avaliadas as {{CORPUS_SIZE}} publicações do CSV consolidado do projeto, associadas à Prefeitura de Blumenau. O notebook de coleta aponta para o Diário Oficial dos Municípios de Santa Catarina, com recorte de 25 de agosto a 14 de setembro de 2026. A avaliação usa a íntegra desse CSV.</p>
+        </div>
+        <div class="steps">
+          <article class="panel"><h3>Preparar os textos</h3><p>Para TF-IDF, foram reutilizados os tokens normalizados e sem palavras de baixo conteúdo informativo do CSV. O modelo contextual recebeu a descrição original do objeto, no campo <code>informacao</code>.</p></article>
+          <article class="panel"><h3>Gerar os rankings</h3><p>TF-IDF usou unigramas e bigramas, com até 1.500 atributos. BERTimbau Base processou até 128 tokens por entrada, com média dos vetores das posições válidas. Os dois rankings foram obtidos por similaridade do cosseno.</p></article>
+          <article class="panel"><h3>Combinar e reranquear</h3><p>A fusão RRF soma <code>1 / (60 + posição)</code> de cada ranking. O reranqueador multilíngue mMARCO MiniLM avalia cada par de consulta e descrição. Sua lista inicial reúne até 10 documentos de TF-IDF e 10 de BERTimbau, sem duplicatas.</p></article>
+        </div>
+        <p class="data-note"><strong>Critério de relevância.</strong> Comparamos os métodos em {{ORIGINAL_SIZE}} consultas originais e {{NEW_SIZE}} consultas novas sobre os mesmos atos. As consultas novas e seus rótulos foram definidos com auxílio do OpenAI Codex antes da execução do reranqueador e ficaram fora da escolha de modelo e parâmetros. Os julgamentos são exploratórios e aguardam revisão independente.</p>
+      </div>
+    </section>
+
+    <section class="section" id="resultados" aria-labelledby="resultados-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="overline">Resultados da Unidade 4</p>
+          <h2 id="resultados-titulo">O que apareceu no Top 5</h2>
+          <p>Precision@5 mede a fração dos cinco resultados que é relevante. Recall@5 mede a fração de todos os atos relevantes recuperada nesses cinco. nDCG@5 também considera a posição dos acertos.</p>
+        </div>
+        <div class="results-grid">
+          <figure class="panel chart">
+            <figcaption>Precision@5 nas consultas novas</figcaption>
+            {{CHART}}
+            <p>A escala representa a proporção de acertos entre os cinco resultados por consulta. As médias usam o mesmo peso para cada consulta.</p>
+          </figure>
+          <div class="panel table-wrap" tabindex="0" aria-label="Tabela de métricas dos métodos">
+            <table class="compact">
+              <caption>Métricas das consultas novas</caption>
+              <thead><tr><th scope="col">Método</th><th scope="col">P@5</th><th scope="col">Recall@5</th><th scope="col">nDCG@5</th><th scope="col">Acertos</th></tr></thead>
+              <tbody>{{TABLE_NEW}}</tbody>
+            </table>
+          </div>
+        </div>
+        <details class="panel">
+          <summary>Ver métricas das consultas originais</summary>
+          <div class="table-wrap" tabindex="0" aria-label="Métricas das consultas originais">
+            <table class="compact">
+              <thead><tr><th scope="col">Método</th><th scope="col">P@5</th><th scope="col">Recall@5</th><th scope="col">nDCG@5</th><th scope="col">Acertos</th></tr></thead>
+              <tbody>{{TABLE_ORIGINAL}}</tbody>
+            </table>
+          </div>
+        </details>
+        <div class="panel results-copy">
+          <h3>Leitura dos resultados</h3>
+          {{READOUT}}
+        </div>
+
+        <div class="panel explore">
+          <h3>Explore as consultas avaliadas</h3>
+          <p>Veja o Top 5 de cada método. O rótulo ao lado de cada ato segue o critério da consulta escolhida.</p>
+          <div class="picker" id="seletor-painel" hidden>
+            <label for="consulta">Consulta</label>
+            <div class="select-wrap"><select id="consulta" aria-controls="consultas">{{OPTIONS}}</select></div>
+          </div>
+          <div id="consultas">{{EXAMPLES}}</div>
+          <details>
+            <summary>Ver acertos por consulta</summary>
+            <div class="table-wrap" tabindex="0" aria-label="Tabela de acertos por consulta">
+              <table class="compact">
+                <thead><tr><th scope="col">Conjunto</th><th scope="col">Consulta</th><th scope="col">TF-IDF</th><th scope="col">BERTimbau</th><th scope="col">RRF</th><th scope="col">Reranqueado</th></tr></thead>
+                <tbody>{{PER_QUERY}}</tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div class="panel history">
+          <div>
+            <h3>O que a Unidade 3 já mostrava</h3>
+            <p>Nas saídas salvas do notebook, o BoW obteve silhueta de 0,7627 e o TF-IDF de 0,7023 para K-Means com quatro grupos após PCA. A silhueta mede a separação dos agrupamentos. A Unidade 4 mede relevância de busca com consultas rotuladas.</p>
+          </div>
+          <figure>
+            <img src="data:image/png;base64,{{FIGURE}}" alt="Gráfico histórico de silhueta por número de grupos para BoW, TF-IDF, Word2Vec e BERTimbau no notebook da Unidade 3." width="800" height="500" loading="lazy">
+            <figcaption>Coeficiente de silhueta para diferentes valores de <var>k</var> no notebook da Unidade 3.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tecnicas" aria-labelledby="tecnicas-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="overline">Registro da Unidade 4</p>
+          <h2 id="tecnicas-titulo">Técnicas utilizadas</h2>
+        </div>
+        <div class="panel table-wrap" tabindex="0" aria-label="Quadro de técnicas utilizadas">
+          <table>
+            <thead><tr><th scope="col">Abordagem</th><th scope="col">Utilizada?</th><th scope="col">Aplicação ou justificativa</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LLMs e modelos de linguagem</th><td>Sim</td><td>BERTimbau Base gera as representações contextuais. O mMARCO MiniLM avalia a relevância do par consulta e descrição.</td></tr>
+              <tr><th scope="row">Prompt engineering e saídas estruturadas</th><td>Não</td><td>As entradas são consultas textuais e as saídas vêm dos cálculos de similaridade e ordenação.</td></tr>
+              <tr><th scope="row">RAG e recuperação de informações</th><td>Sim</td><td>Recuperação de documentos por busca lexical, contextual e híbrida, com reranqueamento. A saída é uma lista ordenada de atos.</td></tr>
+              <tr><th scope="row">Agentes e integração com ferramentas</th><td>Não</td><td>O pipeline executa a mesma sequência de recuperação e avaliação para cada consulta.</td></tr>
+              <tr><th scope="row">Modelos locais ou quantizados</th><td>Sim</td><td>BERTimbau e mMARCO MiniLM rodaram localmente em CPU e float32, após o download dos pesos do Hugging Face.</td></tr>
+              <tr><th scope="row">Processamento multimodal</th><td>Não</td><td>A base e as consultas da avaliação são textuais.</td></tr>
+              <tr><th scope="row">Outras técnicas avançadas de PLN</th><td>Sim</td><td>Fusão por posições recíprocas e reranqueamento com um modelo que lê a consulta e o documento juntos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="discussao">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="overline">Discussão</p>
+          <h2 id="discussao">O alcance dos resultados</h2>
+        </div>
+        <div class="interpret">
+          <article class="panel"><h3>Limitações</h3><p>O corpus cobre um município, um período curto e quatro categorias. Quando há poucos atos relevantes, a Precision@5 tem um teto baixo e precisa ser lida junto às outras métricas. A lista de candidatos também limita o que o reranqueador consegue recuperar.</p><p>O BERTimbau usa até 128 tokens por texto, e o MiniLM até 256 tokens por par. O MiniLM foi usado com pesos pré-treinados. A avaliação usa o mesmo corpus nos dois conjuntos e julgamentos auxiliados por IA.</p></article>
+          <article class="panel"><h3>Próximos experimentos</h3><p>Ampliar o recorte temporal, acrescentar outros municípios e avaliar consultas reais de usuários. Pedir a dois avaliadores que rotulem a relevância independentemente e medir concordância. Testar o efeito de ampliar a lista de candidatos e medir o tempo de resposta em um corpus maior.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="end" id="conclusao" aria-labelledby="conclusao-titulo">
+      <div class="wrap">
+        <p class="kicker">Conclusão</p>
+        <h2 id="conclusao-titulo">Da base de editais à busca avaliada</h2>
+        <p>O projeto chegou a um protótipo de recuperação que transforma descrições de licitações em rankings comparáveis. {{CONCLUSION}} A avaliação torna explícito o que foi recuperado, em que posição e quais erros permanecem.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="refs">
+    <div class="wrap">
+      <h2>Referências e informações técnicas</h2>
+      <ul>
+        <li><a href="https://diariomunicipal.sc.gov.br/">Diário Oficial dos Municípios de Santa Catarina</a> — fonte indicada no notebook da coleta.</li>
+        <li><a href="https://github.com/vitor-hk/Processamento-de-Linguagem-Natural">Projeto e notebook da Unidade 3</a> — base consolidada, código e saídas anteriores.</li>
+        <li><a href="https://huggingface.co/neuralmind/bert-base-portuguese-cased">NeuralMind — BERTimbau Base</a> — modelo e documentação técnica.</li>
+        <li><a href="https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1">mMARCO MiniLM — modelo de reranqueamento</a> · <a href="https://arxiv.org/abs/2108.13897">Bonifacio et al. (2022) — conjunto multilíngue mMARCO</a>.</li>
+        <li><a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf">Cormack, Clarke e Büttcher (2009) — Reciprocal Rank Fusion</a>.</li>
+        <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html">scikit-learn — TfidfVectorizer</a> · <a href="https://pytorch.org/">PyTorch</a> · <a href="https://huggingface.co/docs/transformers/">Transformers</a>.</li>
+      </ul>
+      <p class="muted"><strong>Ambiente.</strong> {{ENVIRONMENT}} A reprodução baixa os pesos na primeira execução ou usa cópias locais. Os textos do corpus são processados no computador.</p>
+      <p class="muted"><strong>Uso auxiliar de IA.</strong> OpenAI Codex (GPT‑6), para auxiliar na documentação, na página, no código da avaliação e na definição das consultas e dos rótulos de relevância a partir dos textos do corpus.</p>
+    </div>
+  </footer>
+  <script>
+    const selector = document.getElementById('consulta');
+    const examples = [...document.querySelectorAll('[data-query]')];
+    function showQuery() {
+      for (const example of examples) example.hidden = example.dataset.query !== selector.value;
+    }
+    selector.addEventListener('change', showQuery);
+    showQuery();
+    document.getElementById('seletor-painel').hidden = false;
+  </script>
+</body>
+</html>

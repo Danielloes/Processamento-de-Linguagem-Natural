@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q13",
+    "consulta": "equipar o atendimento pré-hospitalar com novos veículos de socorro",
+    "criterio": "Aquisição de ambulâncias ou de outros veículos explicitamente destinados ao atendimento móvel de urgência.",
+    "relevantes": [51]
+  },
+  {
+    "id": "q14",
+    "consulta": "insumos e dispositivos para o controle de diabetes",
+    "criterio": "Compra de equipamento ou insumo para monitorar glicemia ou administrar insulina.",
+    "relevantes": [31, 56]
+  },
+  {
+    "id": "q15",
+    "consulta": "construção, reforma ou ampliação de unidades de educação infantil",
+    "criterio": "Obra predial para um centro de educação infantil, incluindo aditivos de obra.",
+    "relevantes": [41, 57]
+  },
+  {
+    "id": "q16",
+    "consulta": "compra de reagentes para tornar a água própria para consumo",
+    "criterio": "Aquisição de produtos químicos para tratamento de água potável.",
+    "relevantes": [10]
+  },
+  {
+    "id": "q17",
+    "consulta": "substituição de luzes das ruas por luminárias mais econômicas",
+    "criterio": "Fornecimento ou instalação de luminárias de eficiência energética para iluminação pública.",
+    "relevantes": [40]
+  },
+  {
+    "id": "q18",
+    "consulta": "corte de mato e conservação de jardins nas áreas públicas",
+    "criterio": "Serviços de roçada, capina ou manutenção de áreas verdes públicas.",
+    "relevantes": [9]
+  },
+  {
+    "id": "q19",
+    "consulta": "equipamentos de informática e consumíveis de impressão para repartições",
+    "criterio": "Compra de computadores, periféricos, suprimentos de informática ou materiais de impressão para órgãos municipais.",
+    "relevantes": [5, 66]
+  },
+  {
+    "id": "q20",
+    "consulta": "serviços e atrações contratados para a Oktoberfest",
+    "criterio": "Contratação de serviço operacional ou atração com menção expressa à Oktoberfest.",
+    "relevantes": [30, 65]
+  },
+  {
+    "id": "q21",
+    "consulta": "exames clínicos ou internação especializada para atender pacientes da rede pública",
+    "criterio": "Prestação de exames clínicos ou disponibilização de leitos de internação para a rede pública.",
+    "relevantes": [13, 25]
+  },
+  {
+    "id": "q22",
+    "consulta": "serviços de asseio e conservação de prédios escolares",
+    "criterio": "Contratação ou renovação de serviços de limpeza ou conservação predial em unidades escolares.",
+    "relevantes": [49]
+  },
+  {
+    "id": "q23",
+    "consulta": "construção de travessias viárias sobre rios ou reparo de pontes existentes",
+    "criterio": "Construção de ponte viária ou recuperação estrutural de ponte, incluindo a cabeceira.",
+    "relevantes": [26, 62]
+  },
+  {
+    "id": "q24",
+    "consulta": "fornecimento de cestas e itens de higiene para famílias assistidas pelos CRAS",
+    "criterio": "Aquisição de alimentos ou itens de higiene para distribuição explícita a famílias acompanhadas pela assistência social.",
+    "relevantes": [12]
+  }
+]

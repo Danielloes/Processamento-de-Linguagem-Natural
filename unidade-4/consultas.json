@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q01",
+    "consulta": "remédios de uso humano para tratamento de pacientes",
+    "criterio": "Aquisição de medicamentos terapêuticos de uso humano. Vacinas, dispositivos e produtos veterinários ficam fora deste recorte.",
+    "relevantes": [1, 19]
+  },
+  {
+    "id": "q02",
+    "consulta": "reparos e obras de asfalto nas ruas",
+    "criterio": "Fornecimento de material asfáltico ou execução de pavimentação ou recomposição asfáltica em vias.",
+    "relevantes": [3, 35, 60]
+  },
+  {
+    "id": "q03",
+    "consulta": "merenda para crianças na rede pública de ensino",
+    "criterio": "Aquisição de alimentos destinados explicitamente à alimentação escolar.",
+    "relevantes": [2]
+  },
+  {
+    "id": "q04",
+    "consulta": "obras para retirar água da chuva das ruas, com tubos, galerias ou macrodrenagem",
+    "criterio": "Obra, reparo ou compra de material com finalidade explícita de drenagem pluvial.",
+    "relevantes": [26, 35, 46, 58]
+  },
+  {
+    "id": "q05",
+    "consulta": "prolongamento da vigência de contratos já assinados",
+    "criterio": "Termo aditivo que menciona prorrogação de prazo, prorrogação de vigência ou renovação contratual.",
+    "relevantes": [35, 37, 39, 43, 45, 47, 49]
+  },
+  {
+    "id": "q06",
+    "consulta": "serviços de conexão de alta velocidade entre repartições",
+    "criterio": "Serviço de telecomunicações para interligar instalações ou unidades administrativas.",
+    "relevantes": [48]
+  },
+  {
+    "id": "q07",
+    "consulta": "contratação de atrações musicais para programação cultural",
+    "criterio": "Contratação de artistas ou grupos para apresentações musicais ou folclóricas.",
+    "relevantes": [22, 30]
+  },
+  {
+    "id": "q08",
+    "consulta": "equipamentos de aviso ou materiais de resposta a enchentes",
+    "criterio": "Equipamento de monitoramento ou alerta de cheias, ou insumos destinados à resposta pós-enchente.",
+    "relevantes": [15, 34]
+  },
+  {
+    "id": "q09",
+    "consulta": "controle de acesso ou vigilância para proteger prédios e eventos",
+    "criterio": "Serviço de segurança, controle de acesso ou vigilância patrimonial em prédios públicos ou eventos.",
+    "relevantes": [16, 55]
+  },
+  {
+    "id": "q10",
+    "consulta": "recursos didáticos, brinquedos pedagógicos ou móveis para escolas e creches",
+    "criterio": "Compra de material didático, brinquedo pedagógico ou mobiliário destinado a uma escola ou creche.",
+    "relevantes": [8, 14, 63]
+  },
+  {
+    "id": "q11",
+    "consulta": "medidores da rede de água para acompanhar consumo ou vazão",
+    "criterio": "Aquisição de hidrômetros ou medidores de vazão para a rede de água.",
+    "relevantes": [4, 54]
+  },
+  {
+    "id": "q12",
+    "consulta": "transporte de alunos ou delegações esportivas por veículos contratados",
+    "criterio": "Serviço de transporte escolar ou para delegações esportivas.",
+    "relevantes": [36, 59]
+  }
+]

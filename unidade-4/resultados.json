@@ -1,0 +1,2311 @@
+{
+  "configuracao": {
+    "modelo": "neuralmind/bert-base-portuguese-cased",
+    "revisao": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+    "modelo_local": true,
+    "dispositivo": "CPU",
+    "precisao": "float32",
+    "limite_tokens": 128,
+    "lote": 8,
+    "constante_rrf": 60,
+    "limite_ranking": 5,
+    "reranqueador": {
+      "modelo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revisao": "1427fd652930e4ba29e8149678df786c240d8825",
+      "modelo_local": true,
+      "candidatos_por_metodo": 10,
+      "limite_tokens": 256,
+      "lote": 16
+    },
+    "versoes": {
+      "python": "3.14.10",
+      "numpy": "2.5.5",
+      "torch": "2.15.0+cpu",
+      "scipy": "1.18.1",
+      "transformers": "4.57.6",
+      "scikit-learn": "1.9.1"
+    },
+    "sha256_campos_avaliados": "608f769d69c431fce2644d626b9906f2902505bafc5b3a6cda91bfa12294cb94"
+  },
+  "total_documentos": 66,
+  "total_consultas": 12,
+  "resumo": {
+    "TF-IDF": {
+      "precision": 0.31666666666666665,
+      "recall": 0.683531746031746,
+      "ndcg": 0.6223691428778092,
+      "hits": 19
+    },
+    "BERTimbau": {
+      "precision": 0.3666666666666667,
+      "recall": 0.7698412698412698,
+      "ndcg": 0.7187745704803902,
+      "hits": 22
+    },
+    "Híbrida (RRF)": {
+      "precision": 0.3666666666666667,
+      "recall": 0.7281746031746031,
+      "ndcg": 0.7128444750144255,
+      "hits": 22
+    },
+    "Reranqueado (mMARCO)": {
+      "precision": 0.46666666666666673,
+      "recall": 0.9345238095238096,
+      "ndcg": 0.8825104648191627,
+      "hits": 28
+    }
+  },
+  "consultas": [
+    {
+      "id": "q01",
+      "consulta": "remédios de uso humano para tratamento de pacientes",
+      "criterio": "Aquisição de medicamentos terapêuticos de uso humano. Vacinas, dispositivos e produtos veterinários ficam fora deste recorte.",
+      "relevantes": [
+        1,
+        19
+      ],
+      "candidatos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        13,
+        14,
+        18,
+        31,
+        42,
+        50,
+        56
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            10,
+            56,
+            31,
+            1,
+            2
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.2640681225725909
+        },
+        "BERTimbau": {
+          "top5": [
+            42,
+            18,
+            7,
+            1,
+            10
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.2640681225725909
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            10,
+            56,
+            31,
+            42,
+            18
+          ],
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            31,
+            10,
+            56,
+            42,
+            1
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.23719771276929622
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "consulta": "reparos e obras de asfalto nas ruas",
+      "criterio": "Fornecimento de material asfáltico ou execução de pavimentação ou recomposição asfáltica em vias.",
+      "relevantes": [
+        3,
+        35,
+        60
+      ],
+      "candidatos": [
+        3,
+        4,
+        9,
+        20,
+        26,
+        29,
+        35,
+        38,
+        41,
+        46,
+        53,
+        60,
+        62
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            46,
+            60,
+            53,
+            3,
+            26
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.49818925746641285
+        },
+        "BERTimbau": {
+          "top5": [
+            46,
+            60,
+            26,
+            3,
+            9
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.49818925746641285
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            46,
+            60,
+            26,
+            3,
+            38
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.49818925746641285
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            60,
+            20,
+            46,
+            35,
+            3
+          ],
+          "hits": 3,
+          "precision": 0.6,
+          "recall": 1.0,
+          "ndcg": 0.8529278650606567
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "consulta": "merenda para crianças na rede pública de ensino",
+      "criterio": "Aquisição de alimentos destinados explicitamente à alimentação escolar.",
+      "relevantes": [
+        2
+      ],
+      "candidatos": [
+        2,
+        4,
+        7,
+        8,
+        11,
+        12,
+        13,
+        14,
+        27,
+        36,
+        39,
+        40,
+        48,
+        52,
+        62,
+        63
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            8,
+            14,
+            36,
+            62,
+            40
+          ],
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0
+        },
+        "BERTimbau": {
+          "top5": [
+            14,
+            2,
+            8,
+            36,
+            12
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 0.6309297535714575
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            14,
+            8,
+            36,
+            13,
+            4
+          ],
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            36,
+            8,
+            2,
+            14,
+            63
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 0.5
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "consulta": "obras para retirar água da chuva das ruas, com tubos, galerias ou macrodrenagem",
+      "criterio": "Obra, reparo ou compra de material com finalidade explícita de drenagem pluvial.",
+      "relevantes": [
+        26,
+        35,
+        46,
+        58
+      ],
+      "candidatos": [
+        3,
+        4,
+        10,
+        20,
+        23,
+        26,
+        29,
+        35,
+        38,
+        46,
+        53,
+        54,
+        58,
+        60
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            46,
+            4,
+            38,
+            10,
+            54
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 0.25,
+          "ndcg": 0.3903800499921017
+        },
+        "BERTimbau": {
+          "top5": [
+            46,
+            26,
+            4,
+            60,
+            38
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 0.5,
+          "ndcg": 0.6366824387328317
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            46,
+            4,
+            38,
+            60,
+            26
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 0.5,
+          "ndcg": 0.5413996682199069
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            26,
+            58,
+            35,
+            46,
+            4
+          ],
+          "hits": 4,
+          "precision": 0.8,
+          "recall": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "consulta": "prolongamento da vigência de contratos já assinados",
+      "criterio": "Termo aditivo que menciona prorrogação de prazo, prorrogação de vigência ou renovação contratual.",
+      "relevantes": [
+        35,
+        37,
+        39,
+        43,
+        45,
+        47,
+        49
+      ],
+      "candidatos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        19,
+        35,
+        36,
+        37,
+        39,
+        43,
+        45,
+        47,
+        49,
+        55
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            36,
+            47,
+            39,
+            1,
+            2
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 0.2857142857142857,
+          "ndcg": 0.38356636737133565
+        },
+        "BERTimbau": {
+          "top5": [
+            43,
+            35,
+            49,
+            39,
+            55
+          ],
+          "hits": 4,
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "ndcg": 0.8687949224876582
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            39,
+            47,
+            36,
+            43,
+            35
+          ],
+          "hits": 4,
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "ndcg": 0.830419897363192
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            47,
+            39,
+            49,
+            43,
+            35
+          ],
+          "hits": 5,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "consulta": "serviços de conexão de alta velocidade entre repartições",
+      "criterio": "Serviço de telecomunicações para interligar instalações ou unidades administrativas.",
+      "relevantes": [
+        48
+      ],
+      "candidatos": [
+        4,
+        5,
+        13,
+        15,
+        23,
+        32,
+        33,
+        34,
+        36,
+        39,
+        40,
+        43,
+        48,
+        49,
+        50,
+        55
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            48,
+            23,
+            49,
+            40,
+            34
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0
+        },
+        "BERTimbau": {
+          "top5": [
+            48,
+            4,
+            33,
+            13,
+            50
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            48,
+            33,
+            13,
+            50,
+            40
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            48,
+            36,
+            32,
+            23,
+            50
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "consulta": "contratação de atrações musicais para programação cultural",
+      "criterio": "Contratação de artistas ou grupos para apresentações musicais ou folclóricas.",
+      "relevantes": [
+        22,
+        30
+      ],
+      "candidatos": [
+        3,
+        6,
+        9,
+        11,
+        13,
+        18,
+        22,
+        24,
+        25,
+        27,
+        30,
+        32,
+        33,
+        34,
+        44,
+        55,
+        59,
+        63
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            22,
+            33,
+            13,
+            6,
+            3
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.6131471927654584
+        },
+        "BERTimbau": {
+          "top5": [
+            22,
+            44,
+            30,
+            27,
+            11
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            22,
+            30,
+            6,
+            55,
+            24
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            22,
+            30,
+            44,
+            63,
+            11
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "consulta": "equipamentos de aviso ou materiais de resposta a enchentes",
+      "criterio": "Equipamento de monitoramento ou alerta de cheias, ou insumos destinados à resposta pós-enchente.",
+      "relevantes": [
+        15,
+        34
+      ],
+      "candidatos": [
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        34,
+        43,
+        50,
+        61
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            7,
+            14,
+            11,
+            34,
+            15
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 0.5012658353418871
+        },
+        "BERTimbau": {
+          "top5": [
+            15,
+            34,
+            16,
+            4,
+            11
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            15,
+            34,
+            11,
+            7,
+            14
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            34,
+            15,
+            61,
+            43,
+            50
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "consulta": "controle de acesso ou vigilância para proteger prédios e eventos",
+      "criterio": "Serviço de segurança, controle de acesso ou vigilância patrimonial em prédios públicos ou eventos.",
+      "relevantes": [
+        16,
+        55
+      ],
+      "candidatos": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        11,
+        15,
+        16,
+        18,
+        39,
+        43,
+        44,
+        55,
+        61,
+        62,
+        65
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            55,
+            16,
+            61,
+            62,
+            65
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0
+        },
+        "BERTimbau": {
+          "top5": [
+            16,
+            15,
+            43,
+            11,
+            44
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.6131471927654584
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            16,
+            44,
+            61,
+            55,
+            65
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 0.8772153153380493
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            16,
+            55,
+            65,
+            43,
+            15
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "consulta": "recursos didáticos, brinquedos pedagógicos ou móveis para escolas e creches",
+      "criterio": "Compra de material didático, brinquedo pedagógico ou mobiliário destinado a uma escola ou creche.",
+      "relevantes": [
+        8,
+        14,
+        63
+      ],
+      "candidatos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12,
+        14,
+        15,
+        27,
+        63
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            63,
+            14,
+            2,
+            8,
+            1
+          ],
+          "hits": 3,
+          "precision": 0.6,
+          "recall": 1.0,
+          "ndcg": 0.9674679834891693
+        },
+        "BERTimbau": {
+          "top5": [
+            14,
+            63,
+            2,
+            8,
+            11
+          ],
+          "hits": 3,
+          "precision": 0.6,
+          "recall": 1.0,
+          "ndcg": 0.9674679834891693
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            63,
+            14,
+            2,
+            8,
+            11
+          ],
+          "hits": 3,
+          "precision": 0.6,
+          "recall": 1.0,
+          "ndcg": 0.9674679834891693
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            63,
+            14,
+            8,
+            12,
+            27
+          ],
+          "hits": 3,
+          "precision": 0.6,
+          "recall": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "consulta": "medidores da rede de água para acompanhar consumo ou vazão",
+      "criterio": "Aquisição de hidrômetros ou medidores de vazão para a rede de água.",
+      "relevantes": [
+        4,
+        54
+      ],
+      "candidatos": [
+        4,
+        10,
+        13,
+        15,
+        17,
+        23,
+        29,
+        31,
+        38,
+        45,
+        48,
+        54,
+        58,
+        60
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            4,
+            10,
+            60,
+            38,
+            54
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 0.8503449055347546
+        },
+        "BERTimbau": {
+          "top5": [
+            4,
+            15,
+            54,
+            23,
+            29
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            4,
+            10,
+            54,
+            23,
+            38
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            4,
+            54,
+            31,
+            15,
+            29
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "consulta": "transporte de alunos ou delegações esportivas por veículos contratados",
+      "criterio": "Serviço de transporte escolar ou para delegações esportivas.",
+      "relevantes": [
+        36,
+        59
+      ],
+      "candidatos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        11,
+        14,
+        16,
+        18,
+        32,
+        36,
+        43,
+        44,
+        45,
+        51,
+        59
+      ],
+      "metodos": {
+        "TF-IDF": {
+          "top5": [
+            59,
+            36,
+            32,
+            51,
+            45
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0
+        },
+        "BERTimbau": {
+          "top5": [
+            11,
+            32,
+            59,
+            43,
+            8
+          ],
+          "hits": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.3065735963827292
+        },
+        "Híbrida (RRF)": {
+          "top5": [
+            59,
+            32,
+            36,
+            51,
+            11
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "Reranqueado (mMARCO)": {
+          "top5": [
+            59,
+            36,
+            51,
+            32,
+            43
+          ],
+          "hits": 2,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    }
+  ],
+  "maximo_acertos": 29,
+  "maximo_acertos_candidatos": 28,
+  "media_candidatos": 15.333333333333334,
+  "documentos": {
+    "1": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 084/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "2": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 085/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "3": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 086/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "4": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 087/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "5": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 088/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "6": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 089/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "7": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 090/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "8": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 091/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "9": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 092/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "10": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 093/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "11": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 094/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "12": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 095/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "13": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 096/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "14": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 097/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "15": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 098/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "16": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 099/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "17": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 100/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "18": {
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 101/2026",
+      "modalidade": "Pregão Eletrônico"
+    },
+    "19": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 041/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "20": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 042/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "21": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 043/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "22": {
+      "titulo": "EXTRATO DE INEXIGIBILIDADE DE LICITAÇÃO Nº 019/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "23": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 044/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "24": {
+      "titulo": "EXTRATO DE INEXIGIBILIDADE DE LICITAÇÃO Nº 020/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "25": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 045/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "26": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 046/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "27": {
+      "titulo": "EXTRATO DE INEXIGIBILIDADE DE LICITAÇÃO Nº 021/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "28": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 047/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "29": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 048/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "30": {
+      "titulo": "EXTRATO DE INEXIGIBILIDADE DE LICITAÇÃO Nº 022/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "31": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 049/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "32": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 050/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "33": {
+      "titulo": "EXTRATO DE INEXIGIBILIDADE DE LICITAÇÃO Nº 023/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "34": {
+      "titulo": "EXTRATO DE DISPENSA DE LICITAÇÃO Nº 051/2026",
+      "modalidade": "Dispensa / Inexigibilidade"
+    },
+    "35": {
+      "titulo": "EXTRATO DE TERMO ADITIVO Nº 003 AO CONTRATO Nº 112/2024",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "36": {
+      "titulo": "EXTRATO DE CONTRATO ADMINISTRATIVO Nº 204/2026",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "37": {
+      "titulo": "EXTRATO DE TERMO ADITIVO Nº 002 AO CONTRATO Nº 089/2025",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "38": {
+      "titulo": "EXTRATO DE CONTRATO ADMINISTRATIVO Nº 205/2026",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "39": {
+      "titulo": "EXTRATO DE TERMO ADITIVO Nº 004 AO CONTRATO Nº 045/2023",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "40": {
+      "titulo": "EXTRATO DE CONTRATO ADMINISTRATIVO Nº 206/2026",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "41": {
+      "titulo": "EXTRATO DE TERMO ADITIVO Nº 001 AO CONTRATO Nº 178/2025",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "42": {
+      "titulo": "EXTRATO DE CONTRATO ADMINISTRATIVO Nº 207/2026",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "43": {
+      "titulo": "EXTRATO DE TERMO ADITIVO Nº 002 AO CONTRATO Nº 134/2024",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "44": {
+      "titulo": "EXTRATO DE CONTRATO ADMINISTRATIVO Nº 208/2026",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "45": {
+      "titulo": "EXTRATO DE TERMO ADITIVO Nº 003 AO CONTRATO Nº 067/2024",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "46": {
+      "titulo": "EXTRATO DE CONTRATO ADMINISTRATIVO Nº 209/2026",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "47": {
+      "titulo": "EXTRATO DE TERMO ADITIVO Nº 001 AO CONTRATO Nº 012/2026",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "48": {
+      "titulo": "EXTRATO DE CONTRATO ADMINISTRATIVO Nº 210/2026",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "49": {
+      "titulo": "EXTRATO DE TERMO ADITIVO Nº 002 AO CONTRATO Nº 155/2024",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "50": {
+      "titulo": "EXTRATO DE CONTRATO ADMINISTRATIVO Nº 211/2026",
+      "modalidade": "Contrato / Termo Aditivo"
+    },
+    "51": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 068/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "52": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 069/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "53": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - CONCORRÊNCIA ELETRÔNICA Nº 011/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "54": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 070/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "55": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 071/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "56": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 072/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "57": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - CONCORRÊNCIA ELETRÔNICA Nº 012/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "58": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 073/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "59": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 074/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "60": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 075/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "61": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 076/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "62": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - CONCORRÊNCIA ELETRÔNICA Nº 013/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "63": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 077/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "64": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 078/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "65": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 079/2026",
+      "modalidade": "Homologação / Adjudicação"
+    },
+    "66": {
+      "titulo": "TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO - PREGÃO ELETRÔNICO Nº 080/2026",
+      "modalidade": "Homologação / Adjudicação"
+    }
+  },
+  "consultas_novas": {
+    "total_consultas": 12,
+    "resumo": {
+      "TF-IDF": {
+        "precision": 0.2166666666666667,
+        "recall": 0.7916666666666666,
+        "ndcg": 0.7475309443223194,
+        "hits": 13
+      },
+      "BERTimbau": {
+        "precision": 0.2333333333333334,
+        "recall": 0.7916666666666666,
+        "ndcg": 0.7447919458295157,
+        "hits": 14
+      },
+      "Híbrida (RRF)": {
+        "precision": 0.26666666666666666,
+        "recall": 0.9166666666666666,
+        "ndcg": 0.7940113537620985,
+        "hits": 16
+      },
+      "Reranqueado (mMARCO)": {
+        "precision": 0.2833333333333334,
+        "recall": 0.9166666666666666,
+        "ndcg": 0.9099767324290156,
+        "hits": 17
+      }
+    },
+    "consultas": [
+      {
+        "id": "q13",
+        "consulta": "equipar o atendimento pré-hospitalar com novos veículos de socorro",
+        "criterio": "Aquisição de ambulâncias ou de outros veículos explicitamente destinados ao atendimento móvel de urgência.",
+        "relevantes": [
+          51
+        ],
+        "candidatos": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          12,
+          13,
+          15,
+          16,
+          18,
+          25,
+          31,
+          32,
+          37,
+          50,
+          51,
+          56
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              25,
+              32,
+              51,
+              56,
+              2
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 0.5
+          },
+          "BERTimbau": {
+            "top5": [
+              25,
+              7,
+              18,
+              37,
+              15
+            ],
+            "hits": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              25,
+              32,
+              37,
+              12,
+              51
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 0.38685280723454163
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              51,
+              50,
+              37,
+              7,
+              15
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "id": "q14",
+        "consulta": "insumos e dispositivos para o controle de diabetes",
+        "criterio": "Compra de equipamento ou insumo para monitorar glicemia ou administrar insulina.",
+        "relevantes": [
+          31,
+          56
+        ],
+        "candidatos": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15,
+          16,
+          18,
+          31,
+          42,
+          50,
+          56,
+          61
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              7,
+              16,
+              1,
+              2,
+              3
+            ],
+            "hits": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0
+          },
+          "BERTimbau": {
+            "top5": [
+              31,
+              7,
+              56,
+              18,
+              50
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 0.9197207891481876
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              7,
+              16,
+              31,
+              56,
+              18
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 0.5706417189553201
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              31,
+              56,
+              61,
+              42,
+              50
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "id": "q15",
+        "consulta": "construção, reforma ou ampliação de unidades de educação infantil",
+        "criterio": "Obra predial para um centro de educação infantil, incluindo aditivos de obra.",
+        "relevantes": [
+          41,
+          57
+        ],
+        "candidatos": [
+          2,
+          4,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          27,
+          36,
+          41,
+          46,
+          49,
+          57,
+          62,
+          63
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              41,
+              57,
+              2,
+              63,
+              49
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "BERTimbau": {
+            "top5": [
+              9,
+              8,
+              2,
+              14,
+              13
+            ],
+            "hits": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              2,
+              41,
+              63,
+              4,
+              8
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 0.5,
+            "ndcg": 0.38685280723454163
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              41,
+              57,
+              49,
+              63,
+              46
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "id": "q16",
+        "consulta": "compra de reagentes para tornar a água própria para consumo",
+        "criterio": "Aquisição de produtos químicos para tratamento de água potável.",
+        "relevantes": [
+          10
+        ],
+        "candidatos": [
+          1,
+          3,
+          4,
+          10,
+          14,
+          15,
+          18,
+          23,
+          29,
+          38,
+          42,
+          45,
+          54,
+          56,
+          58,
+          60,
+          61
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              10,
+              56,
+              4,
+              38,
+              54
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "BERTimbau": {
+            "top5": [
+              10,
+              4,
+              42,
+              54,
+              18
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              10,
+              4,
+              54,
+              56,
+              29
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              38,
+              4,
+              54,
+              56,
+              23
+            ],
+            "hits": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0
+          }
+        }
+      },
+      {
+        "id": "q17",
+        "consulta": "substituição de luzes das ruas por luminárias mais econômicas",
+        "criterio": "Fornecimento ou instalação de luminárias de eficiência energética para iluminação pública.",
+        "relevantes": [
+          40
+        ],
+        "candidatos": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12,
+          15,
+          31,
+          40,
+          46,
+          50,
+          54,
+          64
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              46,
+              40,
+              1,
+              2,
+              3
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 0.6309297535714575
+          },
+          "BERTimbau": {
+            "top5": [
+              40,
+              8,
+              15,
+              4,
+              12
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              40,
+              46,
+              8,
+              15,
+              4
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              40,
+              6,
+              3,
+              64,
+              4
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "id": "q18",
+        "consulta": "corte de mato e conservação de jardins nas áreas públicas",
+        "criterio": "Serviços de roçada, capina ou manutenção de áreas verdes públicas.",
+        "relevantes": [
+          9
+        ],
+        "candidatos": [
+          1,
+          2,
+          3,
+          4,
+          8,
+          9,
+          15,
+          16,
+          18,
+          20,
+          24,
+          29,
+          40,
+          45,
+          46,
+          49,
+          58,
+          61
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              9,
+              40,
+              24,
+              61,
+              49
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "BERTimbau": {
+            "top5": [
+              9,
+              46,
+              15,
+              20,
+              16
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              9,
+              58,
+              40,
+              49,
+              46
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              9,
+              49,
+              20,
+              46,
+              3
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "id": "q19",
+        "consulta": "equipamentos de informática e consumíveis de impressão para repartições",
+        "criterio": "Compra de computadores, periféricos, suprimentos de informática ou materiais de impressão para órgãos municipais.",
+        "relevantes": [
+          5,
+          66
+        ],
+        "candidatos": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          11,
+          14,
+          15,
+          29,
+          34,
+          43,
+          50,
+          61,
+          66
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              66,
+              7,
+              15,
+              61,
+              50
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 0.5,
+            "ndcg": 0.6131471927654584
+          },
+          "BERTimbau": {
+            "top5": [
+              5,
+              66,
+              29,
+              14,
+              34
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              66,
+              15,
+              7,
+              50,
+              61
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 0.5,
+            "ndcg": 0.6131471927654584
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              66,
+              5,
+              43,
+              14,
+              34
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "id": "q20",
+        "consulta": "serviços e atrações contratados para a Oktoberfest",
+        "criterio": "Contratação de serviço operacional ou atração com menção expressa à Oktoberfest.",
+        "relevantes": [
+          30,
+          65
+        ],
+        "candidatos": [
+          9,
+          13,
+          16,
+          22,
+          30,
+          32,
+          33,
+          34,
+          36,
+          37,
+          44,
+          48,
+          49,
+          50,
+          52,
+          55,
+          63,
+          65
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              65,
+              30,
+              49,
+              33,
+              13
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "BERTimbau": {
+            "top5": [
+              65,
+              30,
+              44,
+              16,
+              37
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              65,
+              30,
+              16,
+              33,
+              44
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              65,
+              30,
+              16,
+              22,
+              44
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "id": "q21",
+        "consulta": "exames clínicos ou internação especializada para atender pacientes da rede pública",
+        "criterio": "Prestação de exames clínicos ou disponibilização de leitos de internação para a rede pública.",
+        "relevantes": [
+          13,
+          25
+        ],
+        "candidatos": [
+          1,
+          3,
+          6,
+          7,
+          8,
+          12,
+          13,
+          18,
+          25,
+          31,
+          37,
+          39,
+          40,
+          42,
+          50,
+          55,
+          56,
+          62
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              13,
+              8,
+              56,
+              31,
+              6
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 0.5,
+            "ndcg": 0.6131471927654584
+          },
+          "BERTimbau": {
+            "top5": [
+              25,
+              13,
+              7,
+              50,
+              18
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              13,
+              31,
+              56,
+              25,
+              8
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 0.8772153153380493
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              13,
+              31,
+              25,
+              18,
+              7
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 0.9197207891481876
+          }
+        }
+      },
+      {
+        "id": "q22",
+        "consulta": "serviços de asseio e conservação de prédios escolares",
+        "criterio": "Contratação ou renovação de serviços de limpeza ou conservação predial em unidades escolares.",
+        "relevantes": [
+          49
+        ],
+        "candidatos": [
+          2,
+          7,
+          8,
+          9,
+          11,
+          13,
+          14,
+          16,
+          18,
+          29,
+          33,
+          40,
+          49,
+          50,
+          55,
+          58,
+          61
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              49,
+              55,
+              9,
+              14,
+              11
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "BERTimbau": {
+            "top5": [
+              9,
+              49,
+              50,
+              8,
+              14
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 0.6309297535714575
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              49,
+              9,
+              14,
+              50,
+              11
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              49,
+              55,
+              2,
+              8,
+              50
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "id": "q23",
+        "consulta": "construção de travessias viárias sobre rios ou reparo de pontes existentes",
+        "criterio": "Construção de ponte viária ou recuperação estrutural de ponte, incluindo a cabeceira.",
+        "relevantes": [
+          26,
+          62
+        ],
+        "candidatos": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          20,
+          26,
+          35,
+          38,
+          46,
+          57,
+          60,
+          62
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              62,
+              46,
+              57,
+              1,
+              2
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 0.5,
+            "ndcg": 0.6131471927654584
+          },
+          "BERTimbau": {
+            "top5": [
+              46,
+              26,
+              20,
+              60,
+              6
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 0.5,
+            "ndcg": 0.38685280723454163
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              46,
+              62,
+              26,
+              20,
+              60
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 0.6934264036172708
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              62,
+              26,
+              6,
+              60,
+              20
+            ],
+            "hits": 2,
+            "precision": 0.4,
+            "recall": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "id": "q24",
+        "consulta": "fornecimento de cestas e itens de higiene para famílias assistidas pelos CRAS",
+        "criterio": "Aquisição de alimentos ou itens de higiene para distribuição explícita a famílias acompanhadas pela assistência social.",
+        "relevantes": [
+          12
+        ],
+        "candidatos": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          11,
+          12,
+          14,
+          15,
+          18,
+          28,
+          34,
+          40,
+          42,
+          50,
+          66
+        ],
+        "metodos": {
+          "TF-IDF": {
+            "top5": [
+              12,
+              28,
+              66,
+              6,
+              3
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "BERTimbau": {
+            "top5": [
+              12,
+              7,
+              2,
+              34,
+              18
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Híbrida (RRF)": {
+            "top5": [
+              12,
+              18,
+              66,
+              7,
+              28
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          },
+          "Reranqueado (mMARCO)": {
+            "top5": [
+              12,
+              7,
+              18,
+              2,
+              34
+            ],
+            "hits": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    ],
+    "maximo_acertos": 18,
+    "maximo_acertos_candidatos": 18,
+    "media_candidatos": 16.916666666666668
+  }
+}
